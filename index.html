@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HomeEase Connect - Find Trusted Workers Near You</title>
+<meta name="description" content="HomeEase Connect connects you with trusted, verified cleaners, caregivers, plumbers, electricians and more across Nigeria.">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+  :root{--teal:#0B3D2E;--teal2:#14532D;--dark:#0F172A;--orange:#F2C94C;--light:#F6F8F5;--white:#fff;--grey:#64748B}
+  body{background:var(--light);color:var(--dark);line-height:1.6}
+  a{text-decoration:none}
+  .container{max-width:1100px;margin:auto;padding:0 18px}
+
+  /* HEADER */
+  header{background:var(--white);position:sticky;top:0;z-index:100;box-shadow:0 2px 15px rgba(0,0,0,.07)}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+  .logo{font-size:24px;font-weight:900;color:var(--teal)}
+  .logo span{color:#14532D}
+  .nav-links{display:flex;gap:22px;align-items:center}
+  .nav-links a{color:var(--dark);font-weight:600;font-size:14px}
+  .btn{background:#14532D;color:#fff!important;padding:11px 20px;border-radius:50px;font-weight:700;font-size:14px;border:none;cursor:pointer}
+  .btn-teal{background:var(--teal);color:#fff;padding:11px 20px;border-radius:50px;font-weight:700;font-size:14px;border:none;cursor:pointer}
+
+  /* HERO - DARK GREEN */
+  .hero{background:linear-gradient(135deg,#0B3D2E 0%,#14532D 55%,#1A6B3C 100%);color:#fff;padding:60px 0 70px}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+  .hero h1{font-size:42px;line-height:1.15;margin-bottom:14px}
+  .hero h1 span{color:#FDE68A}
+  .hero p{font-size:16px;opacity:.95;margin-bottom:22px}
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-btns .white{background:#fff;color:var(--teal);padding:13px 22px;border-radius:50px;font-weight:800}
+  .hero-btns .outline{border:2px solid #fff;color:#fff;padding:11px 22px;border-radius:50px;font-weight:800}
+
+  /* PRICING STRIP */
+  .pricing-strip{margin-top:18px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);padding:12px 14px;border-radius:12px;text-align:center;font-size:14px;line-height:1.6}
+  .pricing-strip b{color:#F2C94C}
+
+  .trust{display:flex;gap:18px;margin-top:18px;flex-wrap:wrap;font-size:13px;font-weight:600}
+  .trust span{background:rgba(255,255,255,.18);padding:7px 12px;border-radius:50px}
+  .hero-card{background:#fff;color:var(--dark);border-radius:20px;padding:22px;box-shadow:0 20px 40px rgba(0,0,0,.2)}
+  .hero-card h3{font-size:20px;margin-bottom:6px}
+  .hero-card p{font-size:14px;color:var(--grey)}
+  .quick{margin-top:16px}
+  .quick label{font-size:13px;font-weight:700}
+  .quick select,.quick input{width:100%;padding:12px;border:1.5px solid #E2E8F0;border-radius:10px;margin:6px 0 12px;font-size:14px}
+
+  /* SECTIONS */
+  .section{padding:55px 0}
+  .section h2{font-size:30px;text-align:center;margin-bottom:8px;color:#0B3D2E}
+  .section .sub{text-align:center;color:var(--grey);max-width:650px;margin:0 auto 30px}
+
+  /* SERVICES - NOW WITH IMAGES, NO EMOJI */
+  .services{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .card{background:#fff;border-radius:16px;overflow:hidden;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+  .card img{width:100%;height:140px;object-fit:cover;display:block}
+  .card .card-body{padding:16px}
+  .card h3{font-size:15px;margin-bottom:6px}
+  .card p{font-size:13px;color:var(--grey)}
+  .card button{margin-top:12px;background:var(--teal);color:#fff;border:none;padding:9px 16px;border-radius:50px;font-weight:700;cursor:pointer;font-size:13px}
+
+  /* WORKERS WITH REAL IMAGES */
+  .workers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .worker-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.06);text-align:left}
+  .worker-card img{width:100%;height:180px;object-fit:cover;display:block}
+  .worker-card .w-info{padding:16px}
+  .worker-card .w-info b{color:#0B3D2E}
+  .worker-card .w-info small{color:#64748B}
+  .worker-card .w-price{color:#1A6B3C;font-weight:800;margin-top:6px}
+  .worker-card button{margin-top:10px;background:#0B3D2E;color:#fff;border:none;padding:9px 16px;border-radius:50px;font-weight:700;cursor:pointer;width:100%}
+
+  /* HOW IT WORKS */
+  .how{background:#fff}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .step{background:var(--light);border-radius:16px;padding:24px;text-align:center}
+  .step b{width:44px;height:44px;background:var(--teal);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:18px}
+  .badge{background:#FEF3C7;color:#92400E;padding:6px 12px;border-radius:50px;font-size:12px;font-weight:800;display:inline-block}
+
+  @media(max-width:800px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero h1{font-size:32px}
+    .services{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .workers-grid{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">HomeEase<span> Connect</span></div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#how">How It Works</a>
+      <a href="#find">Find A Worker</a>
+      <a href="#worker">Become A Worker</a>
+      <a href="#find" class="btn">Book Now</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <span class="badge">TRUSTED • VERIFIED • NIGERIA</span>
+      <h1>Find Trusted Workers<br>Near You, <span>Fast & Easy.</span></h1>
+      <p>From cleaners to caregivers, plumbers to electricians — HomeEase Connect links you to verified professionals in your state. No stress. No wahala.</p>
+
+      <div class="hero-btns">
+        <a href="#find" class="white">Find A Worker →</a>
+        <a href="#worker" class="outline">Join As A Worker</a>
+      </div>
+
+      <!-- PRICING STRIP -->
+      <div class="pricing-strip">
+        <b>16 Nigerian locations</b> &nbsp;·&nbsp; <b>₦5,000</b> monthly worker membership &nbsp;·&nbsp; <b>5%</b> completed-booking commission
+      </div>
+
+      <div class="trust">
+        <span>Verified Workers</span>
+        <span>16 States Covered</span>
+        <span>Secure Paystack Payment</span>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h3>Quick Search</h3>
+      <p>Choose your state and service to get started.</p>
+      <div class="quick">
+        <label>Your State</label>
+        <select id="quickState">
+          <option value="">Choose State / FCT</option>
+          <option>Lagos</option><option>Abuja</option><option>Rivers</option><option>Ogun</option><option>Oyo</option><option>Delta</option><option>Edo</option><option>Anambra</option><option>Enugu</option><option>Akwa Ibom</option><option>Cross River</option><option>Imo</option><option>Abia</option><option>Kano</option><option>Kaduna</option><option>Nasarawa</option>
+        </select>
+
+        <label>Service Needed</label>
+        <select id="quickService">
+          <option value="">Choose Service</option>
+          <option>Cleaner / Housekeeper</option><option>Caregiver / Nanny</option><option>Cook / Chef</option><option>Plumber</option><option>Electrician</option><option>Driver</option><option>Gardener</option><option>Painter</option><option>Carpenter</option><option>AC Technician</option><option>Hair Stylist / Barber</option><option>Makeup Artist</option><option>Laundry / Dry Cleaner</option><option>Babysitter</option><option>Elderly Care</option><option>Security Guard</option><option>Tailor / Fashion Designer</option>
+        </select>
+
+        <button class="btn-teal" style="width:100%;padding:13px" onclick="document.getElementById('find').scrollIntoView({behavior:'smooth'})">Search Worker →</button>
+      </div>
+    </div>
+  </div>
+  </section>
+  <!-- 17 SERVICES WITH IMAGES -->
+<section class="section" id="services">
+  <div class="container">
+    <h2><b>Our  Services</b></h2>
+    <p class="sub">Choose from 17 professional services. All workers are screened for your safety and peace of mind.</p>
+
+    <div class="services">
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&q=80" alt="Cleaner">
+        <div class="card-body">
+          <h3>Cleaner / Housekeeper</h3>
+          <p>Home & office cleaning</p>
+          <button onclick="selectService('Cleaner / Housekeeper')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+<img src="caregiver.png" alt="">
+        <div class="card-body">
+          <h3>Caregiver / Nanny</h3>
+          <p>Child & home care</p>
+          <button onclick="selectService('Caregiver / Nanny')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=600&q=80" alt="Cook">
+        <div class="card-body">
+          <h3>Cook / Chef</h3>
+          <p>Home & event cooking</p>
+          <button onclick="selectService('Cook / Chef')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600&q=80" alt="Plumber">
+        <div class="card-body">
+          <h3>Plumber</h3>
+          <p>Repairs & installations</p>
+          <button onclick="selectService('Plumber')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&q=80" alt="Electrician">
+        <div class="card-body">
+          <h3>Electrician</h3>
+          <p>Wiring & electrical works</p>
+          <button onclick="selectService('Electrician')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&q=80" alt="Driver">
+        <div class="card-body">
+          <h3>Driver</h3>
+          <p>Personal & company driver</p>
+          <button onclick="selectService('Driver')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80" alt="Gardener">
+        <div class="card-body">
+          <h3>Gardener</h3>
+          <p>Garden & compound care</p>
+          <button onclick="selectService('Gardener')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=600&q=80" alt="Painter">
+        <div class="card-body">
+          <h3>Painter</h3>
+          <p>Interior & exterior painting</p>
+          <button onclick="selectService('Painter')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=600&q=80" alt="Carpenter">
+        <div class="card-body">
+          <h3>Carpenter</h3>
+          <p>Furniture & woodwork</p>
+          <button onclick="selectService('Carpenter')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="AC.png" alt="">
+        <div class="card-body">
+          <h3>AC Technician</h3>
+          <p>AC install & repair</p>
+          <button onclick="selectService('AC Technician')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80" alt="Hair Stylist">
+        <div class="card-body">
+          <h3>Hair Stylist / Barber</h3>
+          <p>Salon & home service</p>
+          <button onclick="selectService('Hair Stylist / Barber')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600&q=80" alt="Makeup Artist">
+        <div class="card-body">
+          <h3>Makeup Artist</h3>
+          <p>Bridal & event glam</p>
+          <button onclick="selectService('Makeup Artist')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=600&q=80" alt="Laundry">
+        <div class="card-body">
+          <h3>Laundry / Dry Cleaner</h3>
+          <p>Wash, iron & delivery</p>
+          <button onclick="selectService('Laundry / Dry Cleaner')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=600&q=80" alt="Babysitter">
+        <div class="card-body">
+          <h3>Babysitter</h3>
+          <p>Trusted child care</p>
+          <button onclick="selectService('Babysitter')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?w=600&q=80" alt="Elderly Care">
+        <div class="card-body">
+          <h3>Elderly Care</h3>
+          <p>Care for parents & elderly</p>
+          <button onclick="selectService('Elderly Care')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+   <img src="bodyguard.png" alt="">
+        <div class="card-body">
+          <h3>Security Guard</h3>
+          <p>Home & business security</p>
+          <button onclick="selectService('Security Guard')">Book Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+<img src="tailor.png" alt="">
+        <div class="card-body">
+          <h3>Tailor / Fashion Designer</h3>
+          <p>Sewing & alterations</p>
+          <button onclick="selectService('Tailor / Fashion Designer')">Book Now</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+          </section>
+          <!-- MEET OUR VERIFIED WORKERS -->
+
+
+<section class="section how" id="how">
+  <div class="container">
+    <h2>How It Works</h2>
+    <p class="sub">3 simple steps to get your worker.</p>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Tell Us What You Need</h3><p>Fill the Find A Worker form, choose your state and service.</p></div>
+      <div class="step"><b>2</b><h3>Pay Securely With Paystack</h3><p>Pay directly on this website. make payment on WhatsApp . Your money is secure.</p></div>
+      <div class="step"><b>3</b><h3>We Connect You</h3><p>We match you with a verified worker in your state and confirm your booking.</p></div>
+    </div>
+  </div>
+</section>
+<!-- ===== PART 2: FORMS ===== -->
+<style>
+  .form-section{padding:50px 0}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+  .form-box{background:#fff;border-radius:20px;padding:26px;box-shadow:0 8px 25px rgba(0,0,0,.07)}
+  .form-box h2{font-size:22px;text-align:left;margin-bottom:6px;color:#0B3D2E}
+  .form-box p{font-size:14px;color:#64748B;margin-bottom:18px}
+  .form-box label{font-size:13px;font-weight:700;display:block;margin-top:12px}
+  .form-box input,.form-box select,.form-box textarea{width:100%;padding:12px;border:1.5px solid #E2E8F0;border-radius:10px;margin-top:6px;font-size:14px;background:#F8FAFC}
+  .form-box textarea{min-height:90px;resize:vertical}
+  .check-group{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .check-group label{font-weight:500;font-size:13px;background:#F1F5F9;padding:8px 12px;border-radius:50px;cursor:pointer;margin:0;display:flex;gap:6px;align-items:center}
+  .check-group input{width:auto;margin:0}
+  .pay-note{background:#ECFDF5;border:1px solid #A7F3D0;padding:14px;border-radius:12px;font-size:13px;margin-top:16px;color:#065F46}
+  .success{display:none;background:#ECFDF5;border:1px solid #34D399;padding:14px;border-radius:12px;font-size:14px;margin-top:14px;color:#065F46;font-weight:600}
+  @media(max-width:800px){.form-grid{grid-template-columns:1fr}}
+</style>
+
+<section class="form-section" id="find">
+  <div class="container">
+    <div class="form-grid">
+
+      <!-- FIND A WORKER -->
+      <div class="form-box">
+        <h2>Find A Worker</h2>
+        <p>Fill this form, pay securely with Paystack on this website. make payment to WhatsApp number.</p>
+
+        <form id="findForm" onsubmit="return handleFind(event)">
+          <label>Your Name *</label>
+          <input type="text" id="findName" placeholder="Your full name" required>
+
+          <label>Phone / WhatsApp *</label>
+          <input type="tel" id="findPhone" placeholder="+234..." required>
+
+          <label>State / FCT *</label>
+          <select id="findState" required>
+            <option value="">Choose State / FCT</option>
+            <option>Lagos</option><option>Abuja</option><option>Rivers</option><option>Ogun</option><option>Oyo</option><option>Delta</option><option>Edo</option><option>Anambra</option><option>Enugu</option><option>Akwa Ibom</option><option>Cross River</option><option>Imo</option><option>Abia</option><option>Kano</option><option>Kaduna</option><option>Nasarawa</option>
+          </select>
+
+          <label>Service Needed * (17 Services)</label>
+          <select id="findService" required>
+            <option value="">Choose Service</option>
+            <option>Cleaner / Housekeeper</option><option>Caregiver / Nanny</option><option>Cook / Chef</option><option>Plumber</option><option>Electrician</option><option>Driver</option><option>Gardener</option><option>Painter</option><option>Carpenter</option><option>AC Technician</option><option>Hair Stylist / Barber</option><option>Makeup Artist</option><option>Laundry / Dry Cleaner</option><option>Babysitter</option><option>Elderly Care</option><option>Security Guard</option><option>Tailor / Fashion Designer</option>
+          </select>
+
+          <label>Preferred Service Arrangement</label>
+          <div class="check-group">
+            <label><input type="radio" name="arrangement" value="At my home" checked> At my home</label>
+            <label><input type="radio" name="arrangement" value="At the provider's salon / business"> At provider's salon / business</label>
+            <label><input type="radio" name="arrangement" value="Pickup and delivery"> Pickup and delivery</label>
+            <label><input type="radio" name="arrangement" value="Online / virtual"> Online / virtual</label>
+            <label><input type="radio" name="arrangement" value="In-person appointment"> In-person appointment</label>
+            <label><input type="radio" name="arrangement" value="To be discussed"> To be discussed</label>
+          </div>
+
+          <label>Schedule / Appointment</label>
+          <div class="check-group">
+            <label><input type="radio" name="schedule" value="One-off service" checked> One-off service</label>
+            <label><input type="radio" name="schedule" value="Recurring / weekly"> Recurring / weekly</label>
+            <label><input type="radio" name="schedule" value="Part-time"> Part-time</label>
+            <label><input type="radio" name="schedule" value="Full-time"> Full-time</label>
+            <label><input type="radio" name="schedule" value="Live-in"> Live-in</label>
+            <label><input type="radio" name="schedule" value="Appointment date to be agreed"> Appointment date to be agreed</label>
+            <label><input type="radio" name="schedule" value="To be discussed"> To be discussed</label>
+          </div>
+
+          <div class="pay-note">
+            <b>Secure Payment:</b> You will pay directly on this website with Paystack. Money goes straight to HomeEase Connect bank account. We will confirm your worker after payment.
+          </div>
+
+          <button type="submit" class="btn-teal" style="width:100%;padding:14px;margin-top:16px;font-size:15px">Pay With Paystack & Find Worker →</button>
+          <div class="success" id="findSuccess">Request received! We will contact you shortly to confirm your worker.</div>
+        </form>
+      </div>
+
+      <!-- WORKER REGISTRATION -->
+      <div class="form-box" id="worker">
+        <h2>Worker Registration</h2>
+        <p>Are you a skilled worker? Join HomeEase Connect and get customers in your state.</p>
+
+        <!-- PRICING LINE -->
+        <p style="background:#EEF5F0;border:1px solid #A7F3D0;padding:12px;border-radius:10px;color:#0B3D2E;font-weight:700">
+          16 Nigerian locations · <b>₦5,000</b> monthly worker membership · <b>5%</b> completed-booking commission
+        </p>
+
+        <form id="workerForm" onsubmit="return handleWorker(event)">
+          <label>Full Name *</label>
+          <input type="text" id="wName" placeholder="Your full name" required>
+
+          <label>Phone / WhatsApp *</label>
+          <input type="tel" id="wPhone" placeholder="+234..." required>
+
+          <label>Email Address</label>
+          <input type="email" id="wEmail" placeholder="you@example.com">
+
+          <label>Operating State *</label>
+          <select id="wState" required>
+            <option value="">Choose State / FCT</option>
+            <option>Lagos</option><option>Abuja</option><option>Rivers</option><option>Ogun</option><option>Oyo</option><option>Delta</option><option>Edo</option><option>Anambra</option><option>Enugu</option><option>Akwa Ibom</option><option>Cross River</option><option>Imo</option><option>Abia</option><option>Kano</option><option>Kaduna</option><option>Nasarawa</option>
+          </select>
+
+          <label>Service Category *</label>
+          <select id="wCategory" required>
+            <option value="">Choose a category</option>
+            <option>Cleaner / Housekeeper</option><option>Caregiver / Nanny</option><option>Cook / Chef</option><option>Plumber</option><option>Electrician</option><option>Driver</option><option>Gardener</option><option>Painter</option><option>Carpenter</option><option>AC Technician</option><option>Hair Stylist / Barber</option><option>Makeup Artist</option><option>Laundry / Dry Cleaner</option><option>Babysitter</option><option>Elderly Care</option><option>Security Guard</option><option>Tailor / Fashion Designer</option>
+          </select>
+
+          <label>Relevant Experience</label>
+          <select id="wExp">
+            <option>Less than 1 year</option>
+            <option>1 - 3 years</option>
+            <option>3 - 5 years</option>
+            <option>5+ years</option>
+          </select>
+
+          <label>Availability *</label>
+          <div class="check-group">
+            <label><input type="checkbox" name="avail" value="Full-time / live-in"> Full-time / live-in</label>
+            <label><input type="checkbox" name="avail" value="Full-time / live-out"> Full-time / live-out</label>
+            <label><input type="checkbox" name="avail" value="Part-time"> Part-time</label>
+            <label><input type="checkbox" name="avail" value="Day shifts"> Day shifts</label>
+            <label><input type="checkbox" name="avail" value="Flexible"> Flexible</label>
+          </div>
+
+          <label>How Do You Provide Your Service?</label>
+          <div class="check-group">
+            <label><input type="checkbox" name="provide" value="At the customer's home"> At customer's home</label>
+            <label><input type="checkbox" name="provide" value="Business location"> Business location</label>
+            <label><input type="checkbox" name="provide" value="Both home visits and business location"> Both home + business</label>
+            <label><input type="checkbox" name="provide" value="Pickup and delivery"> Pickup and delivery</label>
+            <label><input type="checkbox" name="provide" value="Online / virtual"> Online / virtual</label>
+            <label><input type="checkbox" name="provide" value="In-person appointments"> In-person appointments</label>
+          </div>
+
+          <label>Tell Us About Your Services, Skills And References</label>
+          <textarea id="wAbout" placeholder="Describe your services, skills, experience and references..."></textarea>
+
+          <button type="submit" class="btn" style="width:100%;padding:14px;margin-top:16px;font-size:15px;border:none">Register As Worker →</button>
+          <div class="success" id="workerSuccess">Registration received! We will review and contact you.</div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- ===== PART 3: WHY CHOOSE + FAQ + CONTACT + FOOTER + PAYSTACK ===== -->
+<style>
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .contact-card{background:#fff;border-radius:16px;padding:22px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+  .contact-card b{font-size:18px;color:#0B3D2E}
+  .faq-item{background:#fff;border-radius:12px;padding:16px;margin-bottom:10px}
+  .faq-item b{color:#0B3D2E}
+  footer{background:#0B3D2E;color:#fff;padding:32px 0 22px}
+  .footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px}
+  footer a{color:#ddd;font-size:14px;display:block;margin:4px 0}
+  footer h4{margin-bottom:10px}
+  .copy{border-top:1px solid rgba(255,255,255,.2);margin-top:20px;padding-top:14px;text-align:center;font-size:13px;color:#cbd5e1}
+  .whatsapp-float{position:fixed;right:16px;bottom:16px;background:#1A6B3C;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:200;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+  @media(max-width:800px){.contact-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}}
+</style>
+
+<section class="section" style="background:#fff;padding-top:0">
+  <div class="container">
+    <h2>Why Choose HomeEase?</h2>
+    <p class="sub">We check every worker. Your home is safe with us.</p>
+    <div class="contact-grid">
+      <div class="contact-card"><b>Verified Workers</b><p>We check ID, skills & references.</p></div>
+      <div class="contact-card"><b>Fast Matching</b><p>Get a worker in your state quickly.</p></div>
+      <div class="contact-card"><b>Secure Paystack</b><p>Pay on website. No WhatsApp payment.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item"><b>How do I book?</b><br>Fill Find A Worker form and pay with Paystack.</div>
+    <div class="faq-item"><b>How much is booking fee?</b><br>₦2,000 to confirm. Balance after job.</div>
+    <div class="faq-item"><b>How do workers join?</b><br>Workers pay ₦5,000 monthly + 5% on completed bookings.</div>
+    <div class="faq-item"><b>What if I don't like the work?</b><br>Chat us on WhatsApp, we will send another worker.</div>
+  </div>
+</section>
+
+<section class="section" style="background:#fff;padding-top:0" id="contact">
+  <div class="container">
+    <h2>Contact Us</h2>
+    <div class="contact-grid">
+      <div class="contact-card"><b>Phone / WhatsApp</b><p>+234 912 502 0119</p></div>
+      <div class="contact-card"><b>Email</b><p>hello@homeeaseconnect.com</p></div>
+      <div class="contact-card"><b>Locations</b><p>16 States: Lagos, Abuja, Rivers, Ogun, Oyo, Delta, Edo, Anambra, Enugu, Akwa Ibom, Cross River, Imo, Abia, Kano, Kaduna, Nasarawa</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>HomeEase Connect</h4>
+        <p style="color:#cbd5e1;font-size:14px">Trusted workers across 16 states in Nigeria. Cleaners, Caregivers, Plumbers, Electricians & more.</p>
+        <p style="margin-top:10px;font-size:13px;color:#F2C94C;font-weight:700">16 locations · ₦5,000 monthly worker membership · 5% completed-booking commission</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#find">Find A Worker</a>
+        <a href="#worker">Become A Worker</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p style="color:#ddd;font-size:14px">+234 912 502 0119<br>hello@homeeaseconnect.com<br>Your Business Address Here</p>
+      </div>
+    </div>
+    <div class="copy">© 2026 HomeEase Connect. All rights reserved. | Secure payment by Paystack</div>
+  </div>
+</footer>
+
+<!-- WhatsApp - CORRECT wa.me LINK -->
+<a class="whatsapp-float" href="https://wa.me/2349125020119?text=Hello%20HomeEase%20Connect%2C%20I%20need%20a%20worker" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<script>
+  function selectService(service){
+    var s = document.getElementById('findService');
+    if(s) s.value = service;
+    document.getElementById('find').scrollIntoView({behavior:'smooth'});
+  }
+
+  // PAYSTACK SETTINGS - FROM YOUR PART 3
+  var PAYSTACK_PUBLIC_KEY = ""; // Paste her real Paystack Public Key here
+  var BOOKING_FEE_NAIRA = 2000; // Change if she wants different fee
+
+  function handleFind(e){
+    e.preventDefault();
+    var name = document.getElementById('findName').value;
+    var phone = document.getElementById('findPhone').value;
+    var state = document.getElementById('findState').value;
+    var service = document.getElementById('findService').value;
+
+    if(!name || !phone || !state || !service){
+      alert('Please fill Name, Phone, State and Service');
+      return false;
+    }
+
+    if(!PAYSTACK_PUBLIC_KEY){
+      document.getElementById('findSuccess').style.display = 'block';
+      alert('Demo: Request received for ' + name + ' - ' + service + ' in ' + state + '. Add Paystack key to enable real payment.');
+      return false;
+    }
+
+    var handler = PaystackPop.setup({
+      key: PAYSTACK_PUBLIC_KEY,
+      email: phone + '@homeease.com',
+      amount: BOOKING_FEE_NAIRA * 100,
+      currency: 'NGN',
+      ref: '' + Math.floor(Math.random()*1000000000),
+      metadata: { custom_fields: [
+        {display_name:"Name", variable_name:"name", value:name},
+        {display_name:"Phone", variable_name:"phone", value:phone},
+        {display_name:"State", variable_name:"state", value:state},
+        {display_name:"Service", variable_name:"service", value:service}
+      ]},
+      callback: function(response){
+        document.getElementById('findSuccess').style.display = 'block';
+        alert('Payment successful! Ref: ' + response.reference + '. We will contact you to confirm your worker.');
+      },
+      onClose: function(){ alert('Payment window closed'); }
+    });
+    handler.openIframe();
+    return false;
+  }
+
+  function handleWorker(e){
+    e.preventDefault();
+    document.getElementById('workerSuccess').style.display = 'block';
+    return false;
+  }
+</script>
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<!-- ===== ADD THIS: APPLY FORM - PASTE BEFORE </body> ===== -->
+<div id="applyBox" style="max-width:520px;margin:20px auto;background:#fff;padding:22px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.1)">
+  <h2 style="text-align:center;color:#0a7a5c;margin:0">Apply As A Worker</h2>
+  <p style="text-align:center;color:#666;font-size:14px">Fill am, press APPLY — e go enter WhatsApp + Email</p>
+  <form id="applyForm">
+    <label><b>FULL NAME</b></label>
+    <input id="a_name" required placeholder="Your full name" style="width:100%;padding:13px;border:1.5px solid #ddd;border-radius:10px;margin:5px 0 12px">
+    <label><b>PHONE/WHATSAPP</b></label>
+    <input id="a_phone" required placeholder="0803..." style="width:100%;padding:13px;border:1.5px solid #ddd;border-radius:10px;margin:5px 0 12px">
+    <label><b>EMAIL</b></label>
+    <input id="a_email" type="email" required placeholder="you@gmail.com" style="width:100%;padding:13px;border:1.5px solid #ddd;border-radius:10px;margin:5px 0 12px">
+    <label><b>YOUR LOCATION</b></label>
+    <input id="a_location" required placeholder="e.g. Rumuola, GRA" style="width:100%;padding:13px;border:1.5px solid #ddd;border-radius:10px;margin:5px 0 12px">
+    <label><b>SERVICES</b></label>
+    <select id="a_service" required style="width:100%;padding:13px;border:1.5px solid #ddd;border-radius:10px;margin:5px 0 12px">
+      <option value=""</option><b>Select your service</b></option>
+      <option>House Cleaning</option><option>Nanny / Child Care</option><option>Cook / Chef</option><option>Electrician</option><option>Plumber</option><option>Carpenter</option><option>Laundry</option><option>Driver</option><option>Security</option><option>Other</option>
+    </select>
+    <button type="submit" style="width:100%;padding:15px;border:none;border-radius:12px;background:#0a7a5c;color:#fff;font-size:17px;font-weight:800">APPLY NOW →</button>
+  </form>
+  <p id="applySuccess" style="display:none;text-align:center;color:#0a7a5c;font-weight:700">✅ Sent! Please press Send for WhatsApp.</p>
+</div>
+
+<script>
+document.getElementById('applyForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  var n=document.getElementById('a_name').value;
+  var p=document.getElementById('a_phone').value;
+  var em=document.getElementById('a_email').value;
+  var l=document.getElementById('a_location').value;
+  var s=document.getElementById('a_service').value;
+  var msg = "*NEW WORKER APPLICATION - HomeEase Connect*%0A%0A*Name:* "+encodeURIComponent(n)+"%0A*Phone:* "+encodeURIComponent(p)+"%0A*Email:* "+encodeURIComponent(em)+"%0A*Location:* "+encodeURIComponent(l)+"%0A*Service:* "+encodeURIComponent(s);
+  try{
+    await fetch('https://formsubmit.co/ajax/Uwakwebeverly@yahoo.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({subject:'New Worker Application - '+n,name:n,phone:p,email:em,location:l,service:s,_template:'table',_captcha:'false'})});
+  }catch(err){}
+  window.open('https://wa.me/2349125020119?text='+msg,'_blank');
+  document.getElementById('applySuccess').style.display='block';
+  document.getElementById('applyForm').reset();
+});
+</script>
+<!-- ===== END ADD ===== -->
+
+</body>
+</html>
