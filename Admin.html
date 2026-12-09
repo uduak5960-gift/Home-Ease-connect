@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HomeEase Connect - Admin</title>
+<style>
+ *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+ body{background:#F6F8F5;color:#0F172A}
+ :root{--teal:#0B3D2E;--teal2:#14532D;--orange:#F2C94C}
+ #loginPage{display:flex;justify-content:center;align-items:center;min-height:100vh;background:linear-gradient(135deg,#0B3D2E,#14532D);padding:20px}
+ .login-box{background:#fff;padding:30px;border-radius:20px;width:100%;max-width:380px;text-align:center}
+ .login-box input{width:100%;padding:13px;border:1.5px solid #E2E8F0;border-radius:10px;margin-bottom:12px}
+ .login-box button{width:100%;padding:13px;background:#0B3D2E;color:#fff;border:none;border-radius:50px;font-weight:800;cursor:pointer}
+ #dashboard{display:none;padding:15px;max-width:1100px;margin:auto}
+ .topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:15px;background:#0B3D2E;color:#fff;padding:16px 18px;border-radius:16px}
+ .topbar h2 span{color:#FDE68A}
+ .logout{background:#F2C94C;color:#0B3D2E;border:none;padding:9px 18px;border-radius:50px;font-weight:800;cursor:pointer}
+ .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:15px}
+ @media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+ .card{background:#fff;padding:18px;border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+ .card h3{font-size:26px;color:#0B3D2E}
+ .section{background:#fff;padding:18px;border-radius:16px;margin-bottom:15px;overflow-x:auto;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+ table{width:100%;border-collapse:collapse;font-size:14px;min-width:650px}
+ th{text-align:left;background:#0B3D2E;color:#fff;padding:10px}
+ td{padding:10px;border-bottom:1px solid #eee}
+ .pill{padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}
+ .Pending{background:#FFF3CD;color:#856404}.Approved{background:#D4EDDA;color:#155724}.Completed{background:#D1ECF1;color:#0C5460}
+ .btn{padding:9px 14px;border-radius:50px;border:none;font-weight:700;cursor:pointer}
+ .btn-green{background:#0B3D2E;color:#fff}.btn-gold{background:#F2C94C;color:#0B3D2E}
+ select,input{padding:10px;border:1.5px solid #E2E8F0;border-radius:10px;width:100%;margin-bottom:10px}
+ .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+ .tabs button{padding:10px 16px;border-radius:50px;border:none;background:#fff;font-weight:700;cursor:pointer}
+ .tabs button.active{background:#0B3D2E;color:#fff}
+ .small{font-size:12px;color:#64748B;text-align:center;padding:18px}
+ .footer-link{text-align:center;padding:10px}
+ .footer-link a{color:#0B3D2E;font-weight:800;font-size:15px}
+</style>
+</head>
+<body>
+<div id="loginPage"><div class="login-box">
+ <span style="background:#FEF3C7;color:#92400E;padding:6px 12px;border-radius:50px;font-size:12px;font-weight:800">TRUSTED • VERIFIED • NIGERIA</span>
+ <h1 style="margin:12px 0 5px;color:#0B3D2E">HomeEase Connect</h1><p style="color:#64748B;margin-bottom:18px">Admin Login - Only Beverly</p>
+ <input id="adminName" placeholder="Admin Name - Beverly">
+ <input id="adminPass" type="password" placeholder="Password">
+ <button onclick="doLogin()">Login to Dashboard</button>
+ <p id="loginError" style="color:red;display:none;margin-top:10px">Wrong name or password</p>
+ <p class="footer-link"><a href="index.html">← Go to Main Website</a></p>
+</div></div>
+
+<div id="dashboard">
+ <div class="topbar"><h2>Welcome, <span>Beverly 👋</span><br><small style="font-size:13px;opacity:.8">HomeEase Connect Admin • 16 States • 17 Services</small></h2><button class="logout" onclick="doLogout()">Logout</button></div>
+
+ <div class="stats">
+  <div class="card"><small>Total Website Visits</small><h3 id="totalVisits">0</h3><p>Live from Main Site</p></div>
+  <div class="card"><small>Total Logins</small><h3 id="totalLogins">0</h3><p>Admin + Visits</p></div>
+  <div class="card"><small>Total Bookings</small><h3 id="totalBookings">0</h3><p>Find A Worker Form</p></div>
+  <div class="card"><small>Total Revenue</small><h3 id="totalRevenue">₦0</h3><p>₦2,000 booking fee × bookings</p></div>
+ </div>
+ <div class="stats" style="grid-template-columns:repeat(2,1fr)">
+  <div class="card"><small>Total Workers Registered</small><h3 id="totalWorkers">0</h3><p>Worker Registration Form</p></div>
+  <div class="card"><small>Worker Membership Expected</small><h3 id="workerMoney">₦0</h3><p>₦5,000 × workers</p></div>
+ </div>
+
+ <div class="tabs">
+  <button class="active" onclick="showTab('bookings',this)">📋 Bookings</button>
+  <button onclick="showTab('workers',this)">👷 Workers</button>
+  <button onclick="showTab('visits',this)">🕒 Visits & Logins</button>
+ </div>
+
+ <div class="section" id="tab-bookings">
+  <h3> Recent Bookings - From Main Website Find A Worker Form</h3>
+  <p style="font-size:13px;color:#64748B;margin-bottom:10px">Name, Phone, State (16 states), Service (17 services), Arrangement, Schedule, ₦2,000 fee</p>
+  <table><thead><tr><th>Customer</th><th>Phone</th><th>Service</th><th>State</th><th>Arrangement</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody id="bookingTable"></tbody></table>
+ </div>
+
+ <div class="section" id="tab-workers" style="display:none">
+  <h3>👷 Worker Registrations - From Main Website</h3>
+  <table><thead><tr><th>Name</th><th>Phone</th><th>State</th><th>Service</th><th>Time</th></tr></thead><tbody id="workerTable"></tbody></table>
+ </div>
+
+ <div class="section" id="tab-visits" style="display:none">
+  <h3>🕒 Recent Visits & Logins - What does this mean?</h3>
+  <p style="font-size:13px;color:#64748B;background:#F8FAFC;padding:10px;border-radius:10px;margin-bottom:10px"><b>Type:</b> Website Visit / New Booking / Admin Login / Failed Login<br><b>Time:</b> When it's happens<br><b>Details:</b> Who did it - e.g De progress logged in, Amara booked Cleaner in Lagos</p>
+  <table><thead><tr><th>Type</th><th>Time</th><th>Details</th></tr></thead><tbody id="visitTable"></tbody></table>
+ </div>
+
+ <div class="section">
+  <h3>  Add Booking </h3>
+  <input id="custName" placeholder="Customer Name">
+  <select id="service"><option>Cleaner / Housekeeper</option><option>Caregiver / Nanny</option><option>Cook / Chef</option><option>Plumber</option><option>Electrician</option><option>Driver</option><option>Gardener</option><option>Painter</option><option>Carpenter</option><option>AC Technician</option><option>Hair Stylist / Barber</option><option>Makeup Artist</option><option>Laundry / Dry Cleaner</option><option>Babysitter</option><option>Elderly Care</option><option>Security Guard</option><option>Tailor / Fashion Designer</option></select>
+  <select id="state"><option>Lagos</option><option>Abuja</option><option>Rivers</option><option>Ogun</option><option>Oyo</option><option>Delta</option><option>Edo</option><option>Anambra</option><option>Enugu</option><option>Akwa Ibom</option><option>Cross River</option><option>Imo</option><option>Abia</option><option>Kano</option><option>Kaduna</option><option>Nasarawa</option></select>
+  <button class="btn btn-green" onclick="addBooking()">+ Add Test Booking</button>
+  <button class="btn btn-gold" onclick="clearAll()">Clear All Data</button>
+ </div>
+
+ <!-- ANCHOR TAG - FOR DOWN, NOT TOP - AS YOU SAID -->
+ <div class="footer-link"><a href="index.html">← Back to Main Website - HomeEase Connect</a></div>
+ <p class="small">Controlled by Beverly</p>
+</div>
+
+<script>
+ function getBookings(){return JSON.parse(localStorage.getItem("he_bookings")||"[]")}
+ function getWorkers(){return JSON.parse(localStorage.getItem("he_workers")||"[]")}
+ function getVisits(){return JSON.parse(localStorage.getItem("he_visits")||"[]")}
+ function track(t,d){let v=getVisits(); v.unshift({type:t,time:new Date().toLocaleString(),details:d}); localStorage.setItem("he_visits",JSON.stringify(v.slice(0,100))); render();}
+ track("Website Visit","Someone opened Admin Dashboard");
+ function doLogin(){
+  let n=document.getElementById("adminName").value.trim(), p=document.getElementById("adminPass").value.trim();
+  if(n==="Beverly" && p==="Home23"){
+   document.getElementById("loginPage").style.display="none"; document.getElementById("dashboard").style.display="block";
+   track("Admin Login","Beverly logged in");
+  } else { document.getElementById("loginError").style.display="block"; track("Failed Login","Wrong login tried: "+n); }
+ }
+ function doLogout(){document.getElementById("dashboard").style.display="none";document.getElementById("loginPage").style.display="flex";}
+ function showTab(id,btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); ['bookings','workers','visits'].forEach(t=>document.getElementById('tab-'+t).style.display = t===id?'block':'none');}
+ function addBooking(){
+  let b=getBookings(); b.unshift({name:document.getElementById("custName").value||"Guest", phone:"-", service:document.getElementById("service").value, state:document.getElementById("state").value, arrangement:"-", schedule:"-", amount:2000, status:"Pending", time:new Date().toLocaleString()});
+  localStorage.setItem("he_bookings",JSON.stringify(b)); render(); alert("Test booking added!");
+ }
+ function changeStatus(i,s){let b=getBookings(); b[i].status=s; localStorage.setItem("he_bookings",JSON.stringify(b)); render();}
+ function clearAll(){if(confirm("Clear all?")){localStorage.removeItem("he_bookings");localStorage.removeItem("he_workers");localStorage.removeItem("he_visits"); render();}}
+ function render(){
+  let bookings=getBookings(), workers=getWorkers(), visits=getVisits();
+  document.getElementById("totalVisits").innerText=visits.length;
+  document.getElementById("totalLogins").innerText=visits.filter(v=>v.type.includes("Login")).length;
+  document.getElementById("totalBookings").innerText=bookings.length;
+  document.getElementById("totalRevenue").innerText="₦"+(bookings.length*2000).toLocaleString();
+  document.getElementById("totalWorkers").innerText=workers.length;
+  document.getElementById("workerMoney").innerText="₦"+(workers.length*5000).toLocaleString();
+  document.getElementById("bookingTable").innerHTML=bookings.map((b,i)=>`<tr><td>${b.name}</td><td>${b.phone||"-"}</td><td>${b.service}</td><td>${b.state}</td><td>${b.arrangement||"-"}</td><td>₦${(b.amount||2000).toLocaleString()}</td><td><span class="pill ${b.status}">${b.status}</span></td><td><button onclick="changeStatus(${i},'Approved')">Approve</button> <button onclick="changeStatus(${i},'Completed')">Complete</button></td></tr>`).join("")||"<tr><td colspan=8>No bookings yet - once person book for main site, e go show here</td></tr>";
+  document.getElementById("workerTable").innerHTML=workers.map(w=>`<tr><td>${w.name}</td><td>${w.phone}</td><td>${w.state}</td><td>${w.service}</td><td>${w.time}</td></tr>`).join("")||"<tr><td colspan=5>No workers yet</td></tr>";
+  document.getElementById("visitTable").innerHTML=visits.map(v=>`<tr><td>${v.type}</td><td>${v.time}</td><td>${v.details}</td></tr>`).join("")||"<tr><td colspan=3>No visits yet</td></tr>";
+ }
+ render();
+ setInterval(render,3000);
+</script>
+</body>
+</html>
